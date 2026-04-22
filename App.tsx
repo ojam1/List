@@ -1,13 +1,11 @@
+import { StatusBar, Text, useColorScheme, View } from 'react-native';
 import {
-  StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+import { appStyles } from './src/styles/app.styles';
 
-function App() {
+export const App = () => {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
@@ -16,20 +14,22 @@ function App() {
       <AppContent />
     </SafeAreaProvider>
   );
-}
+};
 
-function AppContent() {
+const AppContent = () => {
+  const insets = useSafeAreaInsets();
+
   return (
-    <View style={styles.container}>
-      <Text>List</Text>
+    <View
+      style={[
+        appStyles.container,
+        {
+          paddingTop: insets.top,
+          paddingBottom: insets.bottom,
+        },
+      ]}
+    >
+      <Text>Nando's Restaurants</Text>
     </View>
   );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
+};
