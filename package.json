@@ -9,6 +9,14 @@
     "start": "react-native start",
     "test": "jest"
   },
+  "codegenConfig": {
+    "name": "NativeAppVersion",
+    "type": "modules",
+    "jsSrcsDir": "src/specs",
+    "android": {
+      "javaPackageName": "com.restaurantlist.appversion"
+    }
+  },
   "dependencies": {
     "react": "19.2.3",
     "react-native": "0.85.2",
