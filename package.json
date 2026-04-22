@@ -15,7 +15,12 @@
     "jsSrcsDir": "specs",
     "android": {
       "javaPackageName": "com.restaurantlist.appversion"
-    }
+    },
+      "ios": {
+        "modulesProvider": {
+          "NativeAppVersion": "RCTNativeAppVersion"
+        }
+     }
   },
   "dependencies": {
     "react": "19.2.3",
