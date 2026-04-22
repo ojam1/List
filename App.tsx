@@ -1,12 +1,7 @@
-import { StatusBar, Text, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { StatusBar, useColorScheme } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { appStyles } from './src/styles/app.styles';
-
-import NativeAppVersion from './specs/NativeAppVersion';
+import { MainScreen } from './src/screen/Main/Main';
 
 export const App = () => {
   const isDarkMode = useColorScheme() === 'dark';
@@ -14,26 +9,7 @@ export const App = () => {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <MainScreen />
     </SafeAreaProvider>
-  );
-};
-
-const AppContent = () => {
-  const insets = useSafeAreaInsets();
-
-  return (
-    <View
-      style={[
-        appStyles.container,
-        {
-          paddingTop: insets.top,
-          paddingBottom: insets.bottom,
-        },
-      ]}
-    >
-      <Text>Nando's Restaurants</Text>
-      <Text>{NativeAppVersion.getVersion()}</Text>
-    </View>
   );
 };
