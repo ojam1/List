@@ -10,9 +10,9 @@
     "test": "jest"
   },
   "codegenConfig": {
-    "name": "NativeAppVersion",
+    "name": "NativeAppVersionSpec",
     "type": "modules",
-    "jsSrcsDir": "src/specs",
+    "jsSrcsDir": "specs",
     "android": {
       "javaPackageName": "com.restaurantlist.appversion"
     }

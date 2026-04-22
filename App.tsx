@@ -3,7 +3,10 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+
 import { appStyles } from './src/styles/app.styles';
+
+import NativeAppVersion from './specs/NativeAppVersion';
 
 export const App = () => {
   const isDarkMode = useColorScheme() === 'dark';
@@ -30,6 +33,7 @@ const AppContent = () => {
       ]}
     >
       <Text>Nando's Restaurants</Text>
+      <Text>{NativeAppVersion.getVersion()}</Text>
     </View>
   );
 };
