@@ -1,22 +1,24 @@
-import { View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Card } from '../../components/Card/Card';
 import { Typeography } from '../../components/Typeography/Typeography';
+import { useRestaurants } from '../../hooks/useRestaurants/useRestaurants';
 import { appStyles } from '../../styles/app.styles';
 import { getAppVersion } from '../../utils/appVersion';
 import { styles } from './Main.styles';
+import { ItemList } from '../../components/List/List';
 
 export const MainScreen = () => {
-  const insets = useSafeAreaInsets();
+  const { bottom, top } = useSafeAreaInsets();
+  const state = useRestaurants();
 
   return (
     <View
       style={[
         appStyles.container,
         {
-          paddingTop: insets.top,
-          paddingBottom: insets.bottom,
+          paddingTop: top,
+          paddingBottom: bottom,
         },
       ]}
     >
@@ -24,14 +26,11 @@ export const MainScreen = () => {
         Nando's Restaurants
       </Typeography>
       <Typeography size="s">{`Version ${getAppVersion()}`}</Typeography>
-      <Card
-        name="Putney"
-        address={{
-          addressLine1: '24 Marconi Way',
-          addressLine2: 'St Albans',
-          addressLine3: 'AL4 0JG',
-        }}
-      />
+      {state.status === 'loading' && <ActivityIndicator />}
+      {state.status === 'error' && (
+        <Typeography size="m">{state.error}</Typeography>
+      )}
+      {state.status === 'success' && <ItemList items={state.restaurants} />}
     </View>
   );
 };
