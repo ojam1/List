@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { URL } from './useRestaurants.constant';
 import type { Data, State } from './useRestaurants.types';
-
-const URL =
-  'https://storage.googleapis.com/nandos-engineering-public/coding-challenge-rn/restaurantlist.json';
 
 export const useRestaurants = (): State => {
   const [state, setState] = useState<State>({ status: 'loading' });
