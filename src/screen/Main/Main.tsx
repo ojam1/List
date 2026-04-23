@@ -1,9 +1,10 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { appStyles } from '../../styles/app.styles';
 
-import { getAppVersion } from '../../utils/appVersion';
 import { Card } from '../../components/Card/Card';
+import { Typeography } from '../../components/Typeography/Typeography';
+import { appStyles } from '../../styles/app.styles';
+import { getAppVersion } from '../../utils/appVersion';
 
 export const MainScreen = () => {
   const insets = useSafeAreaInsets();
@@ -18,8 +19,8 @@ export const MainScreen = () => {
         },
       ]}
     >
-      <Text>Nando's Restaurants</Text>
-      <Text>{getAppVersion()}</Text>
+      <Typeography size="l">Nando's Restaurants</Typeography>
+      <Typeography size="s">{`Version ${getAppVersion()}`}</Typeography>
       <Card title="Putney" description="24 Marconi Way\nSt Albans\nAL4 0JG" />
     </View>
   );

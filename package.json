@@ -16,13 +16,14 @@
     "android": {
       "javaPackageName": "com.restaurantlist.appversion"
     },
-      "ios": {
-        "modulesProvider": {
-          "NativeAppVersion": "RCTNativeAppVersion"
-        }
-     }
+    "ios": {
+      "modulesProvider": {
+        "NativeAppVersion": "RCTNativeAppVersion"
+      }
+    }
   },
   "dependencies": {
+    "@testing-library/react-native": "^13.3.3",
     "react": "19.2.3",
     "react-native": "0.85.2",
     "react-native-safe-area-context": "^5.5.2"
