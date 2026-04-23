@@ -1,14 +1,19 @@
+import { useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Typeography } from '../../components/Typeography/Typeography';
+import { ItemList } from '../../components/List/List';
+import { WebViewModal } from '../../components/WebViewModal/WebViewModal';
 import { useRestaurants } from '../../hooks/useRestaurants/useRestaurants';
 import { appStyles } from '../../styles/app.styles';
 import { getAppVersion } from '../../utils/appVersion';
+
 import { styles } from './Main.styles';
-import { ItemList } from '../../components/List/List';
 
 export const MainScreen = () => {
+  const [visible, setVisible] = useState(false);
+  const [currentURL, setCurrentURL] = useState('');
   const { bottom, top } = useSafeAreaInsets();
   const state = useRestaurants();
 
@@ -30,7 +35,20 @@ export const MainScreen = () => {
       {state.status === 'error' && (
         <Typeography size="m">{state.error}</Typeography>
       )}
-      {state.status === 'success' && <ItemList items={state.restaurants} />}
+      {state.status === 'success' && (
+        <ItemList
+          items={state.restaurants}
+          onPress={url => {
+            setCurrentURL(url);
+            setVisible(true);
+          }}
+        />
+      )}
+      <WebViewModal
+        visible={visible}
+        close={() => setVisible(false)}
+        url={currentURL}
+      />
     </View>
   );
 };
