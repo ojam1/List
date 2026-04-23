@@ -5,6 +5,7 @@ import { Card } from '../../components/Card/Card';
 import { Typeography } from '../../components/Typeography/Typeography';
 import { appStyles } from '../../styles/app.styles';
 import { getAppVersion } from '../../utils/appVersion';
+import { styles } from './Main.styles';
 
 export const MainScreen = () => {
   const insets = useSafeAreaInsets();
@@ -19,9 +20,18 @@ export const MainScreen = () => {
         },
       ]}
     >
-      <Typeography size="l">Nando's Restaurants</Typeography>
+      <Typeography size="l" style={styles.header}>
+        Nando's Restaurants
+      </Typeography>
       <Typeography size="s">{`Version ${getAppVersion()}`}</Typeography>
-      <Card title="Putney" description="24 Marconi Way\nSt Albans\nAL4 0JG" />
+      <Card
+        name="Putney"
+        address={{
+          addressLine1: '24 Marconi Way',
+          addressLine2: 'St Albans',
+          addressLine3: 'AL4 0JG',
+        }}
+      />
     </View>
   );
 };
