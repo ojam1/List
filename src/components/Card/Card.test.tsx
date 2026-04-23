@@ -5,9 +5,9 @@ import { Card } from './Card';
 const defaultProps = {
   name: 'The Ivy',
   address: {
-    addressLine1: '1-5 West Street',
-    addressLine2: 'London',
-    addressLine3: 'WC2H 9NQ',
+    streetAddress: '1-5 West Street',
+    addressLocality: 'London',
+    postalCode: 'WC2H 9NQ',
   },
 };
 
