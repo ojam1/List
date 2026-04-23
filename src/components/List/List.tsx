@@ -23,12 +23,10 @@ const ItemRow = memo(({ item, onPress }: ItemRowProps) => {
 
 const keyExtractor = (item: Restaurant): string => item.name;
 
-export const ItemList = ({ items }: ItemListProps) => {
+export const ItemList = ({ items, onPress }: ItemListProps) => {
   const renderItem: ListRenderItem<Restaurant> = useCallback(
-    ({ item }) => (
-      <ItemRow item={item} onPress={(url: string) => console.log(url)} />
-    ),
-    [],
+    ({ item }) => <ItemRow item={item} onPress={onPress} />,
+    [onPress],
   );
 
   return (
