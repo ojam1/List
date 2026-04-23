@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     padding: 16,
     marginTop: 12,
+    width: '100%',
   },
   name: {
     paddingBottom: 4,
